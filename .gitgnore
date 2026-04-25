@@ -1,0 +1,27 @@
+# 编译产物
+build/*.exe
+build/*.o
+build/*.obj
+build/a.out
+build/temp_output.c
+
+# CMake 构建目录
+cmake-build-debug/
+cmake-build-release/
+CMakeCache.txt
+CMakeFiles/
+
+# IDE 配置
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# 临时文件
+*.tmp
+*.log
