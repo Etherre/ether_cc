@@ -1615,7 +1615,9 @@ const char *codegen_generate(const ASTNode *ast) {
 
 	if(gen->has_main) {
 		codegen_write(gen, "");
-		codegen_write(gen, "int main() {");
+		codegen_write(gen, "int _ethcc_argc;");
+		codegen_write(gen, "int main(int argc, char *argv[]) {");
+		codegen_write(gen, "    _ethcc_argc = argc;");
 		codegen_write(gen, "    int result = ethcc_program_main();");
 		codegen_write(gen, "    printf(\"result: %%d\\n\", result);");
 		codegen_write(gen, "    return 0;");
@@ -1692,8 +1694,8 @@ int main(const int argc, char *argv[]) {
 
 		fprintf(temp_file, "%s\n", generated_code);
 		fprintf(temp_file, "\n");
-		fprintf(temp_file, "int main_wrapper() {\n");
-		fprintf(temp_file, "    int result = main();\n");
+		fprintf(temp_file, "int main_wrapper(int argc, char *argv[]) {\n");
+		fprintf(temp_file, "    int result = main(argc, argv);\n");
 		fprintf(temp_file, "    printf(\"result: %%d\\\\n\", result);\n");
 		fprintf(temp_file, "    return 0;\n");
 		fprintf(temp_file, "}\n");

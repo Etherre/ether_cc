@@ -1,0 +1,3 @@
+build/
+*.exe
+temp_output.c
